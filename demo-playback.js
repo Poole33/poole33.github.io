@@ -29,106 +29,61 @@
     if (!variants || !context) return;
 
     const controls = figure.querySelector('.demo-controls');
-    const toggle = figure.querySelector('[data-demo-toggle]');
     const replay = figure.querySelector('[data-demo-replay]');
-    const labels = toggle.dataset;
-    let activeClip;
-    let atlas;
-    let frame = -1;
-    let remaining = 0;
-    let deadline;
     let timer;
-    let requestId = 0;
-    let playing = false;
-    let finished = false;
-    let requested = false;
+    let playback;
+    let observer;
 
-    function updateToggle() {
-      toggle.textContent = playing ? labels.pause : frame < 0 || finished ? labels.play : labels.resume;
+    function stop() {
+      clearTimeout(timer);
+      playback = undefined;
     }
 
-    // Each frame stores just the rectangle changed since the preceding frame.
-    function drawFrame(index) {
-      const [sourceX, sourceY, width, height, x, y, duration] = activeClip.frames[index];
-      context.drawImage(atlas, sourceX, sourceY, width, height, x, y, width, height);
-      remaining = duration;
-      frame = index;
-    }
-
-    function scheduleFrame() {
-      deadline = performance.now() + remaining;
-      timer = setTimeout(() => {
-        timer = undefined;
-        if (frame + 1 === activeClip.frames.length) {
-          finished = true;
-          playing = false;
-          updateToggle();
-          return;
-        }
-        drawFrame(frame + 1);
-        scheduleFrame();
-      }, remaining);
-    }
-
-    function pause() {
-      requestId++;
-      if (timer !== undefined) {
-        clearTimeout(timer);
-        timer = undefined;
-        remaining = Math.max(0, deadline - performance.now());
-      }
-      playing = false;
-      updateToggle();
-    }
-
-    async function play(restart = false) {
-      pause();
-      requested = true;
-      playing = true;
-      updateToggle();
-      const id = requestId;
+    async function playFromStart() {
+      observer?.disconnect();
+      observer = undefined;
+      stop();
+      const request = Symbol();
+      playback = request;
       const clip = smallScreen.matches ? variants.mobile : variants.desktop;
 
       try {
-        const image = await loadAtlas(clip.image);
-        if (id !== requestId) return;
-        if (restart || clip !== activeClip || finished || frame < 0) {
-          activeClip = clip;
-          atlas = image;
-          canvas.width = clip.width;
-          canvas.height = clip.height;
-          finished = false;
-          drawFrame(0);
-          canvas.hidden = false;
+        const atlas = await loadAtlas(clip.image);
+        if (playback !== request) return;
+        canvas.width = clip.width;
+        canvas.height = clip.height;
+
+        // Each frame stores the rectangle changed since the preceding frame.
+        function drawFrame(index) {
+          const [sourceX, sourceY, width, height, x, y, duration] = clip.frames[index];
+          context.drawImage(atlas, sourceX, sourceY, width, height, x, y, width, height);
+          if (index + 1 < clip.frames.length) {
+            timer = setTimeout(() => drawFrame(index + 1), duration);
+          } else {
+            stop();
+          }
         }
-        scheduleFrame();
+
+        drawFrame(0);
+        canvas.hidden = false;
       } catch {
-        if (id === requestId) pause();
+        if (playback === request) stop();
       }
     }
 
-    toggle.addEventListener('click', () => {
-      if (playing) pause();
-      else play();
-    });
-    replay.addEventListener('click', () => play(true));
-    reducedMotion.addEventListener('change', event => { if (event.matches) pause(); });
+    replay.addEventListener('click', playFromStart);
+    reducedMotion.addEventListener('change', event => { if (event.matches) stop(); });
     smallScreen.addEventListener('change', () => {
-      const resume = playing;
-      pause();
-      frame = -1;
-      finished = false;
       canvas.hidden = true;
-      updateToggle();
-      if (resume) play(true);
+      if (playback) playFromStart();
     });
     controls.hidden = false;
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.intersectionRatio < 0.45) return;
-        observer.disconnect();
-        if (!requested && !reducedMotion.matches) play(true);
+      observer = new IntersectionObserver(entries => {
+        if (observer && !reducedMotion.matches && entries.some(entry => entry.intersectionRatio >= 0.45)) {
+          playFromStart();
+        }
       }, { threshold: 0.45 });
       observer.observe(figure.querySelector('.demo-stage'));
     }
