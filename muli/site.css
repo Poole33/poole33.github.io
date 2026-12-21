@@ -1,0 +1,147 @@
+/* Muli — warm wood tones for the shared product-site components. */
+:root {
+  --ink: #30251e;
+  --muted: #756457;
+  --accent: #936139;
+  --accent-strong: #714621;
+  --soft: #f8f3ed;
+  --soft-hover: #f2e7d8;
+  --surface: #ffffff;
+  --surface-muted: #fcfaf7;
+  --surface-emphasis: #eaddc8;
+  --preview: #f1e2ce;
+  --border: #e8d9c7;
+  --border-strong: #d9c5ae;
+  --button-bg: #593c28;
+  --button-hover: #805431;
+  --focus: #9d6437;
+  --desktop-top: #f5e9da;
+  --desktop-bottom: #e2c9aa;
+  --window-shadow: #5e392b26;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1915;
+    --ink: #f3e8dc;
+    --muted: #c6b4a3;
+    --accent: #e5b37d;
+    --accent-strong: #f0c89f;
+    --soft: #2b241e;
+    --soft-hover: #392e24;
+    --surface: #30271f;
+    --surface-muted: #352a22;
+    --surface-emphasis: #4f3927;
+    --preview: #382c21;
+    --border: #4d3e31;
+    --border-strong: #63503e;
+    --button-bg: #eac39a;
+    --button-text: #2d1f15;
+    --button-hover: #f3d5b6;
+    --focus: #e5b37d;
+    --desktop-top: #423124;
+    --desktop-bottom: #271e17;
+    --window-shadow: #00000060;
+  }
+}
+
+.muli-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.muli-brand img { width: 36px; height: 36px; }
+.muli-brand span { font-size: 1.125rem; white-space: nowrap; }
+.site-footer .muli-brand img { width: 31px; height: 31px; }
+.site-footer .muli-brand span { font-size: .9375rem; }
+
+/* The previews use the actual macOS calendar and widget from the app. */
+.calendar-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(24px, 6vw, 80px);
+  padding: clamp(24px, 4vw, 48px) clamp(26px, 7vw, 88px);
+  background: linear-gradient(135deg, var(--desktop-top), var(--desktop-bottom));
+}
+.calendar-preview { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; width: 100%; }
+.calendar-preview img { border-radius: 13px; box-shadow: 0 14px 36px var(--window-shadow); }
+.calendar-preview--menu { width: min(100%, 290px); }
+.calendar-preview--widget { width: min(100%, 350px); }
+.calendar-preview--widget img { border-radius: 24px; }
+.calendar-preview figcaption { font-size: .8125rem; font-weight: 550; color: var(--accent-strong); }
+.feature-symbol {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--border-strong);
+}
+.feature-symbol svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.calendar-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 84px);
+  padding: clamp(28px, 5vw, 58px);
+  background: var(--soft);
+  border-radius: 26px;
+}
+.calendar-detail--surface { background: var(--surface); }
+.detail-picture { display: grid; place-items: center; background: linear-gradient(145deg, var(--desktop-top), var(--desktop-bottom)); border-radius: 18px; padding: clamp(20px, 4vw, 45px); }
+.detail-picture img { width: min(100%, 360px); height: auto; border-radius: 14px; box-shadow: 0 12px 30px var(--window-shadow); }
+.detail-picture--widget img { width: min(100%, 400px); border-radius: 24px; }
+.detail-copy h3 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.4; }
+.detail-copy > p { margin-top: 16px; }
+.detail-list { display: grid; gap: 0; list-style: none; margin: 25px 0 0; padding: 0; }
+.detail-list li { padding: 13px 0; border-top: 1px solid var(--border); font-size: .9375rem; }
+.detail-list strong { display: block; margin-bottom: 3px; font-weight: 600; }
+.detail-list p { font-size: .875rem; }
+.holiday-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.holiday-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: 32px 24px; border-radius: 23px; background: var(--surface); }
+.date-tile { display: grid; place-items: center; align-content: center; gap: 4px; width: 98px; height: 98px; border: 1px solid var(--border); border-radius: 18px; background: var(--soft); line-height: 1.2; }
+.date-tile strong { font-size: 2.25rem; font-weight: 650; }
+.date-tile span { color: var(--accent); font-size: .875rem; }
+.date-tile--selected { color: var(--button-text); background: var(--button-bg); border-color: transparent; }
+.date-tile--selected span { color: var(--button-text); }
+.holiday-card h3 { font-size: 1.125rem; font-weight: 600; }
+.holiday-card p { font-size: .875rem; margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .calendar-detail { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+  .detail-copy { padding: 0 4px; }
+  .detail-picture img { max-width: 300px; }
+  .detail-picture--widget img { max-width: 380px; }
+  .holiday-grid { grid-template-columns: 1fr; gap: 14px; }
+  .holiday-card { flex-direction: row; text-align: left; padding: 22px; gap: 20px; }
+  .date-tile { width: 78px; height: 78px; flex: 0 0 78px; }
+  .date-tile strong { font-size: 1.75rem; }
+  .feature-symbol { width: 44px; height: 44px; font-size: 1.35rem; }
+  .feature-symbol svg { width: 25px; height: 25px; }
+}
+@media (max-width: 600px) {
+  .calendar-stage { grid-template-columns: 1fr; padding: 22px; }
+  .calendar-stage .calendar-preview--menu { width: min(100%, 244px); }
+  .calendar-stage .calendar-preview--widget { display: none; }
+  .muli-brand img { width: 32px; height: 32px; }
+  .muli-brand span { font-size: 1rem; }
+  .feature-link { grid-template-columns: 62px minmax(0, 1fr); }
+  .feature-link-visual { justify-content: center; }
+  .calendar-detail { padding: 18px; border-radius: 20px; }
+  .detail-picture { padding: 18px; }
+  .detail-list { margin-top: 18px; }
+  .holiday-card { padding: 20px 18px; gap: 16px; }
+  .site-footer .muli-brand img { width: 27px; height: 27px; }
+  .site-footer .muli-brand span { font-size: .8125rem; }
+}

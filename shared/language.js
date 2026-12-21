@@ -2,7 +2,7 @@
   'use strict';
 
   const current = document.documentElement.lang;
-  const key = 'ownclip-site-language';
+  const key = 'product-site-language';
   const query = new URLSearchParams(window.location.search);
   const requested = query.get('lang');
   const supported = language => language === 'zh-CN' || language === 'en';
@@ -10,7 +10,7 @@
   let preferred;
   try {
     if (supported(requested)) window.localStorage.setItem(key, requested);
-    preferred = window.localStorage.getItem(key);
+    preferred = window.localStorage.getItem(key) ?? window.localStorage.getItem('ownclip-site-language');
   } catch {
     // Explicit language links and browser preferences also work without storage.
   }

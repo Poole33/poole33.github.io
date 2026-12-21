@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1915" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="木历 Muli，一款原生 Mac 菜单栏月历。查看公历、农历、节气、放假调休、系统日程与桌面小组件。">
+  <title>木历 Muli · 把日子看得更清楚。</title>
+  <link rel="icon" href="assets/app-icon.png" type="image/png">
+  <link rel="canonical" href="https://poole33.github.io/muli/">
+  <link rel="alternate" hreflang="zh-CN" href="https://poole33.github.io/muli/">
+  <link rel="alternate" hreflang="en" href="https://poole33.github.io/muli/en/">
+  <link rel="alternate" hreflang="x-default" href="https://poole33.github.io/muli/">
+  <link rel="stylesheet" href="../shared/site.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="../shared/language.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到产品介绍</a>
+  <header class="site-header">
+    <div class="site-header-inner wrap">
+      <a class="brand muli-brand" href="#" aria-label="木历首页"><img src="assets/app-icon.png" width="36" height="36" alt=""><span>木历 · Muli</span></a>
+      <div class="header-actions">
+        <a class="header-icon-link language-link" href="en/index.html?lang=en" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <a class="header-icon-link github-link" href="https://github.com/Poole33/muli" target="_blank" rel="noopener" aria-label="在 GitHub 查看源码" title="在 GitHub 查看源码"></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title"><span class="hero-title-line">把 <span class="accent-word">日子</span> 看得更清楚</span><span class="hero-title-line">Mac 菜单栏月历</span></h1>
+      <p class="hero-description">农历、节气、节日调休与今日待办，点击菜单栏，一眼尽览。</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="https://github.com/Poole33/muli/releases" target="_blank" rel="noopener">查看下载版本</a>
+        <a class="text-link" href="#calendar">了解功能</a>
+      </div>
+      <p class="hero-meta">macOS 14+ · 原生 SwiftUI · 支持深色模式</p>
+      <div class="hero-preview calendar-stage" aria-label="木历 Mac 界面预览">
+        <figure class="calendar-preview calendar-preview--menu">
+          <img src="assets/mac-calendar.png" width="360" height="449" alt="木历菜单栏弹出的二月月历与春节日期详情" fetchpriority="high">
+          <figcaption>菜单栏月历</figcaption>
+        </figure>
+        <figure class="calendar-preview calendar-preview--widget">
+          <img src="assets/widget-calendar.png" width="720" height="720" alt="桌面大号月历小组件，显示农历、调休和日程圆点" fetchpriority="high">
+          <figcaption>桌面月历小组件</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="feature-links center" aria-labelledby="features-title">
+      <div class="wrap feature-links-inner">
+        <h2 id="features-title">四大核心功能</h2>
+        <div class="feature-link-grid">
+          <a class="feature-link" href="#calendar">
+            <span class="feature-link-visual"><span class="feature-symbol" aria-hidden="true">17</span></span>
+            <div class="feature-link-copy"><h3 class="feature-link-label">菜单栏月历</h3><p>公历农历随时查阅，快速切换月份。</p></div>
+          </a>
+          <a class="feature-link" href="#holidays">
+            <span class="feature-link-visual"><span class="feature-symbol" aria-hidden="true">节</span></span>
+            <div class="feature-link-copy"><h3 class="feature-link-label">节气与调休</h3><p>传统节日、节气、放假补班一目了然。</p></div>
+          </a>
+          <a class="feature-link" href="#agenda">
+            <span class="feature-link-visual"><span class="feature-symbol" aria-hidden="true">✓</span></span>
+            <div class="feature-link-copy"><h3 class="feature-link-label">日程与提醒</h3><p>连接系统日历，按日查看安排。</p></div>
+          </a>
+          <a class="feature-link" href="#widget">
+            <span class="feature-link-visual"><span class="feature-symbol" aria-hidden="true">▦</span></span>
+            <div class="feature-link-copy"><h3 class="feature-link-label">桌面小组件</h3><p>把整个月的日期放在 Mac 桌面上。</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section" id="calendar" aria-labelledby="calendar-title">
+      <div class="wrap">
+        <div class="section-intro center">
+          <h2 id="calendar-title">菜单栏月历</h2>
+          <p>不用离开当前工作，点击菜单栏日期，就能查看这个月的每一天。</p>
+        </div>
+        <div class="feature-demo calendar-detail">
+          <figure class="detail-picture"><img src="assets/mac-calendar.png" width="360" height="449" alt="二月月历，选中春节并显示当天日程入口" loading="lazy" decoding="async"></figure>
+          <div class="detail-copy">
+            <h3>随手一看，心里有数。</h3>
+            <ul class="detail-list">
+              <li><strong>公历与农历</strong><p>1901–2100 年离线月历，传统节日与节气随日期显示。</p></li>
+              <li><strong>快速跳转</strong><p>横向滑动触控板或点按箭头翻月，点击年月跳转日期，一键回到今天。</p></li>
+              <li><strong>自定义菜单栏</strong><p>按习惯设置日期格式、选中日期颜色、开机启动，也可打开完整日历窗口。</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section feature-section--tint" id="holidays" aria-labelledby="holidays-title">
+      <div class="wrap">
+        <div class="section-intro center">
+          <h2 id="holidays-title">节气、节日与调休</h2>
+          <p>从二十四节气到传统节日，再到中国大陆放假与补班安排，重要的日子清晰标注。</p>
+        </div>
+        <div class="feature-demo holiday-grid">
+          <article class="holiday-card"><div class="date-tile date-tile--selected" aria-hidden="true"><strong>17</strong><span>春节</span></div><div><h3>传统节日</h3><p>春节、端午、中秋等传统节日随农历标注，也可开启其他节日和纪念日。</p></div></article>
+          <article class="holiday-card"><div class="date-tile" aria-hidden="true"><strong>18</strong><span>雨水</span></div><div><h3>二十四节气</h3><p>日期中直接显示节气，体会四时流转。</p></div></article>
+          <article class="holiday-card"><div class="date-tile" aria-hidden="true"><strong>休 · 班</strong><span>假期 / 补班</span></div><div><h3>放假调休</h3><p>内置官方安排并支持更新，让假期和补班日期更好规划。</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section" id="agenda" aria-labelledby="agenda-title">
+      <div class="wrap">
+        <div class="section-intro center"><h2 id="agenda-title">日程和提醒事项</h2><p>连接 Mac 的系统日历和提醒事项，让你的安排汇聚在一张月历上。</p></div>
+        <div class="setup-steps">
+          <article><span>系统日历</span><h3>选择要显示的日历</h3><p>授权访问系统日历，按自己的需要筛选工作、生活等日历。</p></article>
+          <article><span>提醒事项</span><h3>查看计划中的待办</h3><p>授权连接系统提醒事项，在日期详情中查看计划日期。</p></article>
+          <article><span>月历与当天详情</span><h3>有安排的日期自动标记</h3><p>用彩色日程圆点标记日期，点击日期即可查看当天的事件与提醒。</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section feature-section--tint" id="widget" aria-labelledby="widget-title">
+      <div class="wrap">
+        <div class="section-intro center"><h2 id="widget-title">桌面月历小组件</h2><p>把一整个月的时间安排放在 Mac 桌面上，随时翻月与查看。</p></div>
+        <div class="feature-demo calendar-detail calendar-detail--surface">
+          <figure class="detail-picture detail-picture--widget"><img src="assets/widget-calendar.png" width="720" height="720" alt="大号月历小组件显示春节调休、节气与日程圆点" loading="lazy" decoding="async"></figure>
+          <div class="detail-copy">
+            <h3>桌面上，也有一份月历。</h3>
+            <ul class="detail-list">
+              <li><strong>直接翻月</strong><p>点按左右箭头切换月份，无需打开主窗口。</p></li>
+              <li><strong>查看日期详情</strong><p>点击日期可打开木历查看具体安排，点击年月可跳转日期。</p></li>
+              <li><strong>随系统外观变化</strong><p>支持 macOS 浅色与深色模式，与系统桌面融为一体。</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <div class="section-intro center"><h2 id="setup-title">安装与使用</h2><p>在支持 macOS 14 及以上版本的 Mac 上使用木历。</p></div>
+        <div class="setup-steps">
+          <article><span>01 · 安装</span><h3>打开木历</h3><p>从 GitHub 获取 macOS 版本，打开应用后即可在菜单栏看到日期。</p></article>
+          <article><span>02 · 授权</span><h3>连接系统日程</h3><p>右键菜单栏日期打开设置，按需要连接系统日历与提醒事项。</p></article>
+          <article><span>03 · 小组件</span><h3>添加到桌面</h3><p>在 Mac 的小组件库中选择「木历月历」，把大号月历添加到桌面。</p></article>
+        </div>
+        <p class="section-note center"><a class="text-link" href="https://github.com/Poole33/muli#使用指南" target="_blank" rel="noopener">查看完整使用指南 ↗</a></p>
+      </div>
+    </section>
+    <section class="privacy-section wrap section-space" id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy-card">
+        <div class="privacy-intro"><p class="eyebrow">数据与隐私</p><h2 id="privacy-title">你的日程，留在自己的 Mac 上。</h2><p>公历、农历与节气可离线浏览。系统日历和提醒事项在设备本地读取。</p></div>
+        <dl class="privacy-facts">
+          <div><dt>假期安排如何更新？</dt><dd>木历通过联网检查放假调休数据，个人日程和提醒事项不随请求发送。</dd></div>
+          <div><dt>小组件如何显示日程？</dt><dd>小组件共享日程日期和颜色，事件标题和时间在木历 App 内显示。</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="final-cta wrap" aria-labelledby="final-cta-title">
+      <img src="assets/app-icon.png" width="58" height="58" alt="">
+      <h2 id="final-cta-title">让每一天，都清清楚楚。</h2>
+      <p>木历是一款专为日常使用设计的原生 Mac 月历。</p>
+      <div class="hero-actions"><a class="button button-dark" href="https://github.com/Poole33/muli/releases" target="_blank" rel="noopener">查看下载版本</a><a class="text-link" href="https://github.com/Poole33/muli" target="_blank" rel="noopener">查看 GitHub</a></div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="muli-brand" href="#" aria-label="木历首页"><img src="assets/app-icon.png" width="31" height="31" alt=""><span>木历 · Muli</span></a>
+    <span>把日子看得更清楚。</span>
+    <div><a href="https://github.com/Poole33/muli#使用指南" rel="noopener" target="_blank">使用指南</a><a href="https://github.com/Poole33/muli/issues" rel="noopener" target="_blank">反馈问题</a><a href="../ownclip/?lang=zh-CN">OwnClip</a></div>
+  </footer>
+</body>
+</html>
